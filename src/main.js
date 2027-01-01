@@ -96,7 +96,7 @@ const platforms=['LinkedIn','Instagram','Facebook','Threads','Blog'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let videoPreparation=null;
-let user=null,view='Create',tab='LinkedIn',media=null,thumb=null,mediaURL='',thumbURL='',md='',drafts=[],current={title:'',facts:'',selected:['LinkedIn','Instagram'],captions:{},mode:'Work'},installEvent;
+let user=null,view=new URL(location.href).searchParams.has('facebook')?'Channels':'Create',tab='LinkedIn',media=null,thumb=null,mediaURL='',thumbURL='',md='',drafts=[],current={title:'',facts:'',selected:['LinkedIn','Instagram'],captions:{},mode:'Work'},installEvent;
 
 const driveConnection=persistentDrive(cloud,()=>user,drive);
 let restoredEditorFor=null,editorRestore=null,recoveryWarning=false;

@@ -237,7 +237,7 @@ Deno.serve(async req=>{
 
    if(error)throw Error('Apply facebook.sql before connecting.');
 
-   const url=new URL('https://www.facebook.com/v24.0/dialog/oauth');url.search=new URLSearchParams({client_id:setting('FACEBOOK_CLIENT_ID'),redirect_uri:redirect,state,response_type:'code',scope:'pages_show_list,pages_read_engagement,pages_manage_posts,business_management'}).toString();
+   const url=new URL('https://www.facebook.com/v24.0/dialog/oauth');url.search=new URLSearchParams({client_id:setting('FACEBOOK_CLIENT_ID'),redirect_uri:redirect,state,response_type:'code',auth_type:'rerequest',scope:'pages_show_list,pages_read_engagement,pages_manage_posts,business_management'}).toString();
 
    return reply({url:url.href});
 
@@ -271,7 +271,7 @@ Deno.serve(async req=>{
 
   if(selectedError)throw Error('Could not read selected Page.');
 
-  return reply({connected:!!pages?.some(p=>p.page_id===selected?.page_id),pageId:selected?.page_id,pages:pages||[]});
+  return reply({connected:!!pages?.some(p=>p.page_id===selected?.page_id),pageId:selected?.page_id,pages:pages||[],expired:!!selected?.page_id&&!pages?.length});
 
  }catch(e){return reply({error:e instanceof Error?e.message:'Facebook connection failed'},400);}
 
